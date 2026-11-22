@@ -5,69 +5,6 @@
   "total_count": 500,
   "videos": [
     {
-      "id": "1PZuR6dVB-M",
-      "title": "米メタ AI加速 最大15兆円調達へ【モーサテ】",
-      "duration_sec": 47,
-      "duration_str": "0分47秒",
-      "published_at": "2026-10-26",
-      "thumbnail_url": "https://i.ytimg.com/vi/1PZuR6dVB-M/mqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=1PZuR6dVB-M"
-    },
-    {
-      "id": "D0FyLKA_Mjk",
-      "title": "マイクロソフト 新規退職募集 最大6万人【モーサテ】",
-      "duration_sec": 23,
-      "duration_str": "0分23秒",
-      "published_at": "2026-10-26",
-      "thumbnail_url": "https://i.ytimg.com/vi/D0FyLKA_Mjk/mqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=D0FyLKA_Mjk"
-    },
-    {
-      "id": "0VMc0QLfZ2o",
-      "title": "ハッカーがGMOに80億円要求 不正アクセス【モーサテ】",
-      "duration_sec": 66,
-      "duration_str": "1分06秒",
-      "published_at": "2026-10-26",
-      "thumbnail_url": "https://i.ytimg.com/vi/0VMc0QLfZ2o/mqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=0VMc0QLfZ2o"
-    },
-    {
-      "id": "Se5yMU9_kwQ",
-      "title": "露で拘束記者と初の領事面会 外務省「健康状態に問題なし」【モーサテ】",
-      "duration_sec": 30,
-      "duration_str": "0分30秒",
-      "published_at": "2026-10-26",
-      "thumbnail_url": "https://i.ytimg.com/vi/Se5yMU9_kwQ/mqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=Se5yMU9_kwQ"
-    },
-    {
-      "id": "0V2lXRkHfdU",
-      "title": "ハッカーがGMOに80億円要求 #GMOインターネットグループ  #不正アクセス  #ハッカー  #楽天トラベル  #ジョーシン  #情報漏えい  #JR東海  #ギフティグループ",
-      "duration_sec": 64,
-      "duration_str": "1分04秒",
-      "published_at": "2026-10-27",
-      "thumbnail_url": "https://i.ytimg.com/vi/0V2lXRkHfdU/mqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=0V2lXRkHfdU"
-    },
-    {
-      "id": "TK_nuOtueuQ",
-      "title": "GMO不正アクセス　ランサムウエア攻撃予告 顧客情報公開も 顧客に電源切断呼びかけ",
-      "duration_sec": 59,
-      "duration_str": "0分59秒",
-      "published_at": "2026-10-27",
-      "thumbnail_url": "https://i.ytimg.com/vi/TK_nuOtueuQ/mqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=TK_nuOtueuQ"
-    },
-    {
-      "id": "NNwWR3FI7P4",
-      "title": "アンソロピック　IPOに向け目論見書を提出　ナスダック上場目指す　調達額は約15兆円の可能性も",
-      "duration_sec": 59,
-      "duration_str": "0分59秒",
-      "published_at": "2026-10-27",
-      "thumbnail_url": "https://i.ytimg.com/vi/NNwWR3FI7P4/mqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=NNwWR3FI7P4"
-    },
-    {
       "id": "crqgXBdOAsg",
       "title": "KDDI　フィジカルAI実用化で新会社を設立　大阪・堺市のデータセンター拡充も発表",
       "duration_sec": 59,
@@ -4503,9 +4440,72 @@
       "published_at": "2026-11-21",
       "thumbnail_url": "https://i.ytimg.com/vi/dUlKb0yRjrk/mqdefault.jpg",
       "url": "https://www.youtube.com/watch?v=dUlKb0yRjrk"
+    },
+    {
+      "id": "CaJz0TmMjHw",
+      "title": "米財務長官「米中が軍事AIの人間関与で一致」",
+      "duration_sec": 84,
+      "duration_str": "1分24秒",
+      "published_at": "2026-11-21",
+      "thumbnail_url": "https://i.ytimg.com/vi/CaJz0TmMjHw/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=CaJz0TmMjHw"
+    },
+    {
+      "id": "rYsMLWzkdBg",
+      "title": "シンガポールを公式訪問していた愛子さま　帰国の途に",
+      "duration_sec": 69,
+      "duration_str": "1分09秒",
+      "published_at": "2026-11-21",
+      "thumbnail_url": "https://i.ytimg.com/vi/rYsMLWzkdBg/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=rYsMLWzkdBg"
+    },
+    {
+      "id": "5w23Gek5JS8",
+      "title": "米証券取引委員会がエヌビディアの会計調査か",
+      "duration_sec": 36,
+      "duration_str": "0分36秒",
+      "published_at": "2026-11-21",
+      "thumbnail_url": "https://i.ytimg.com/vi/5w23Gek5JS8/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=5w23Gek5JS8"
+    },
+    {
+      "id": "8a1e_2tULHA",
+      "title": "経済産業省　EV補助金の申請受け付け終了を発表　確保した予算が枯渇する見通し",
+      "duration_sec": 28,
+      "duration_str": "0分28秒",
+      "published_at": "2026-11-21",
+      "thumbnail_url": "https://i.ytimg.com/vi/8a1e_2tULHA/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=8a1e_2tULHA"
+    },
+    {
+      "id": "jCzYqkt44aA",
+      "title": "品川の公道を疾走！「いす－1グランプリ」",
+      "duration_sec": 36,
+      "duration_str": "0分36秒",
+      "published_at": "2026-11-21",
+      "thumbnail_url": "https://i.ytimg.com/vi/jCzYqkt44aA/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=jCzYqkt44aA"
+    },
+    {
+      "id": "KwqGBEw-3T8",
+      "title": "警視庁が大規模な採用説明会を開催　魅力発信し人材確保につなげる",
+      "duration_sec": 29,
+      "duration_str": "0分29秒",
+      "published_at": "2026-11-21",
+      "thumbnail_url": "https://i.ytimg.com/vi/KwqGBEw-3T8/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=KwqGBEw-3T8"
+    },
+    {
+      "id": "VpgmEDmmHWQ",
+      "title": "飛行機を支えるミネベアミツミ#カンブリア宮殿 #ミネベアミツミ #飛行機 #プリンター #ギネス #技術",
+      "duration_sec": 73,
+      "duration_str": "1分13秒",
+      "published_at": "2026-11-21",
+      "thumbnail_url": "https://i.ytimg.com/vi/VpgmEDmmHWQ/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=VpgmEDmmHWQ"
     }
   ],
   "visit_count": 0,
   "is_cached": false,
-  "last_updated": "2026-11-21 18:04:04"
+  "last_updated": "2026-11-22 18:00:44"
 }
