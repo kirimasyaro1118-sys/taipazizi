@@ -1,6 +1,7 @@
 import os
 import re
 import sys
+import glob
 import json
 import time
 import datetime
@@ -23,6 +24,7 @@ SCOPES = ["https://www.googleapis.com/auth/youtube"]
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 CREDENTIALS_FILE = os.path.join(SCRIPT_DIR, "credentials.json")
 TOKEN_FILE = os.path.join(SCRIPT_DIR, "token.json")
+LOG_FILE = os.path.join(SCRIPT_DIR, "sync.log")
 
 # 固定的要件定義
 CHANNEL_HANDLE = "tvtokyobiz"
@@ -30,9 +32,76 @@ CHANNEL_QUERY = "テレ東BIZ ダイジェスト"
 TARGET_PLAYLIST_NAME = "テレ東短動画リスト"
 MAX_DURATION_SECONDS = 120          # 2分（120秒）以下
 EXCLUDE_KEYWORDS = ["天気"]          # 「天気」を含む動画を除外
-MIN_PUBLISH_DATE_STR = "2026-10-01T00:00:00Z"  # システム全体の最古基準日（10/01以降の動画を保持）
-SEARCH_SINCE_DATE_STR = "2026-11-05T00:00:00Z" # 探索対象期間（時短用: 11/05以降の新着を走査）
 MAX_PLAYLIST_CAPACITY = 500         # 再生リストの最大保持件数（500件）
+DEFAULT_LOOKBACK_DAYS = 30          # 再生リストが空の場合の探索日数
+MAX_LOOKBACK_DAYS = 45              # 探索を遡る最大日数（長期間未実行時の暴走防止）
+LOOKBACK_OVERLAP_HOURS = 24         # 再生リスト内最新動画から遡る重複チェック余裕時間（取りこぼし防止）
+MAX_WRITE_OPS_PER_RUN = 180         # 1回実行あたりの書き込みAPI（削除・追加）上限（180×50=9,000 units、キャッシュ更新分を温存）
+STOP_PAGING_CONSECUTIVE_OLD = 5     # 探索下限より古い動画が何件連続したらページングを打ち切るか
+
+
+class TeeStream:
+    """標準出力とログファイルの両方に書き出すヘルパー。"""
+    def __init__(self, stream, log_file_obj):
+        self.stream = stream
+        self.log_file_obj = log_file_obj
+
+    def write(self, data):
+        self.stream.write(data)
+        try:
+            self.log_file_obj.write(data)
+        except Exception:
+            pass
+
+    def flush(self):
+        self.stream.flush()
+        try:
+            self.log_file_obj.flush()
+        except Exception:
+            pass
+
+
+def parse_iso_datetime(dt_str):
+    """ISO 8601形式の日時文字列をタイムゾーン付きdatetimeに変換します。"""
+    if not dt_str:
+        return None
+    try:
+        dt = datetime.datetime.fromisoformat(dt_str.replace("Z", "+00:00"))
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=datetime.timezone.utc)
+        return dt
+    except Exception:
+        return None
+
+
+def determine_search_since_dt(existing_items, now_utc=None):
+    """
+    現在の再生リスト内容から、チャンネル新着探索の下限日時（UTC）を動的に決定します。
+    - 既存動画がある場合: 再生リスト内の最新動画の公開日時から LOOKBACK_OVERLAP_HOURS 時間前を下限とし、
+      さらに再生リスト内の最古動画より古い動画（過去に500件上限で押し出した動画）を絶対に再検出しないようガードします。
+    - 再生リストが空の場合: 現在日時から DEFAULT_LOOKBACK_DAYS 日前を下限とします。
+    """
+    if now_utc is None:
+        now_utc = datetime.datetime.now(datetime.timezone.utc)
+    max_lookback_dt = now_utc - datetime.timedelta(days=MAX_LOOKBACK_DAYS)
+
+    valid_pub_dates = []
+    for it in existing_items:
+        dt = parse_iso_datetime(it.get("videoPublishedAt")) or parse_iso_datetime(it.get("addedAt"))
+        if dt:
+            valid_pub_dates.append(dt)
+
+    if valid_pub_dates:
+        latest_pub_dt = max(valid_pub_dates)
+        oldest_pub_dt = min(valid_pub_dates)
+        search_min_dt = max(
+            latest_pub_dt - datetime.timedelta(hours=LOOKBACK_OVERLAP_HOURS),
+            oldest_pub_dt,
+            max_lookback_dt
+        )
+        return search_min_dt
+
+    return now_utc - datetime.timedelta(days=DEFAULT_LOOKBACK_DAYS)
 
 def run_interactive_oauth(flow, port=0):
     """Google OAuth認証用のローカルサーバーを起動し、ブラウザを開いてトークンを取得します。"""
@@ -232,24 +301,28 @@ def get_or_create_target_playlist(youtube):
     return created["id"]
 
 def fetch_playlist_items(youtube, playlist_id):
-    """再生リスト内の全アイテム（playlistItemId, videoId, position）を取得します。"""
+    """再生リスト内の全アイテム（playlistItemId, videoId, title, position, videoPublishedAt）を取得します。"""
     items = []
     next_page_token = None
     while True:
         try:
             request = youtube.playlistItems().list(
-                part="snippet",
+                part="snippet,contentDetails",
                 playlistId=playlist_id,
                 maxResults=50,
                 pageToken=next_page_token
             )
             response = request.execute()
             for item in response.get("items", []):
+                snippet = item.get("snippet", {})
+                content_details = item.get("contentDetails", {})
                 items.append({
                     "playlistItemId": item["id"],
-                    "videoId": item["snippet"]["resourceId"]["videoId"],
-                    "title": item["snippet"]["title"],
-                    "position": item["snippet"]["position"]
+                    "videoId": snippet["resourceId"]["videoId"],
+                    "title": snippet["title"],
+                    "position": snippet["position"],
+                    "addedAt": snippet.get("publishedAt", ""),
+                    "videoPublishedAt": content_details.get("videoPublishedAt", "")
                 })
             next_page_token = response.get("nextPageToken")
             if not next_page_token:
@@ -268,14 +341,18 @@ def is_unavailable_video_title(title):
     t = title.strip().lower()
     return t in ("private video", "deleted video", "[private video]", "[deleted video]")
 
-def cleanup_playlist_capacity(youtube, playlist_id, incoming_count=0):
+def cleanup_playlist_capacity(youtube, playlist_id, max_write_ops=MAX_WRITE_OPS_PER_RUN):
     """
     1. 再生リスト内の非公開・削除済み動画（Private video / Deleted video）を優先的に自動削除します。
-    2. 再生リストの件数（＋追加予定件数 incoming_count）が500件を超える場合、古い動画から順番に自動削除します。
+    2. 現在の有効件数自体がすでに MAX_PLAYLIST_CAPACITY（500件）を超えている場合のみ、
+       500件以内に収まるよう古い動画から順番に削除します（新着追加前の事前大量削除は行いません）。
+    戻り値: (残存有効アイテムリスト, 消費した書き込み回数)
     """
     items = fetch_playlist_items(youtube, playlist_id)
     if not items:
-        return []
+        return [], 0
+
+    write_ops = 0
 
     # 1. 非公開・削除済み動画の自動掃除
     unavailable_items = [it for it in items if is_unavailable_video_title(it.get("title", ""))]
@@ -284,8 +361,12 @@ def cleanup_playlist_capacity(youtube, playlist_id, incoming_count=0):
     if unavailable_items:
         print(f"\n🧹 再生リスト内の非公開・削除済み動画 ({len(unavailable_items)}件) を自動削除します...")
         for item in unavailable_items:
+            if write_ops >= max_write_ops:
+                print(f"  ⏸️ 書き込み上限 ({max_write_ops}回) に達したため、残りの非公開動画掃除は次回に繰り越します。")
+                break
             try:
                 youtube.playlistItems().delete(id=item["playlistItemId"]).execute()
+                write_ops += 1
                 print(f"  - 削除（非公開・削除済み動画）: {item['title']} (videoId: {item['videoId']})")
                 time.sleep(0.3)
             except HttpError as e:
@@ -295,23 +376,23 @@ def cleanup_playlist_capacity(youtube, playlist_id, incoming_count=0):
             except Exception as e:
                 print(f"  ❌ 削除失敗: {item['title']} ({e})")
 
-    # 2. 500件容量上限（追加予定件数を含む）のチェックと古い動画の削除
-    target_max = max(0, MAX_PLAYLIST_CAPACITY - incoming_count)
-    if len(remaining_items) > target_max:
-        excess = len(remaining_items) - target_max
-        if incoming_count > 0:
-            print(f"\n⚠️ 現在の有効件数 ({len(remaining_items)}件) + 新規追加予定 ({incoming_count}件) が最大容量 ({MAX_PLAYLIST_CAPACITY}件) を超えるため、")
-        else:
-            print(f"\n⚠️ 再生リストの件数 ({len(remaining_items)}件) が最大容量 ({MAX_PLAYLIST_CAPACITY}件) を超えています。")
-        print(f"古い動画から {excess} 件を自動削除します...")
+    # 2. すでに500件を超過している場合のみ、超過分を古い動画から削除
+    if len(remaining_items) > MAX_PLAYLIST_CAPACITY:
+        excess = len(remaining_items) - MAX_PLAYLIST_CAPACITY
+        print(f"\n⚠️ 再生リストの件数 ({len(remaining_items)}件) が最大容量 ({MAX_PLAYLIST_CAPACITY}件) を超えています。")
+        print(f"古い動画から最大 {excess} 件を自動削除します...")
 
         old_items_to_delete = remaining_items[:excess]
-        deleted_count = 0
+        deleted_ids = set()
         for item in old_items_to_delete:
+            if write_ops >= max_write_ops:
+                print(f"  ⏸️ 書き込み上限 ({max_write_ops}回) に達したため、残りの容量調整は次回に繰り越します。")
+                break
             try:
                 youtube.playlistItems().delete(id=item["playlistItemId"]).execute()
+                write_ops += 1
+                deleted_ids.add(item["playlistItemId"])
                 print(f"  - 削除（500件容量上限調整）: {item['title']}")
-                deleted_count += 1
                 time.sleep(0.3)
             except HttpError as e:
                 if "quotaExceeded" in str(e):
@@ -319,11 +400,11 @@ def cleanup_playlist_capacity(youtube, playlist_id, incoming_count=0):
                 print(f"  ❌ 削除失敗: {item['title']} ({e})")
             except Exception as e:
                 print(f"  ❌ 削除失敗: {item['title']} ({e})")
-        remaining_items = remaining_items[deleted_count:]
+        remaining_items = [it for it in remaining_items if it["playlistItemId"] not in deleted_ids]
 
-    return remaining_items
+    return remaining_items, write_ops
 
-def main():
+def run_sync():
     print("=" * 65)
     print(" テレ東BIZ ダイジェスト ニュース再生リスト自動同期 ")
     print(f" 実行日時: {datetime.datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
@@ -336,27 +417,32 @@ def main():
         print(f"❌ 認証エラー: {e}")
         return
 
-    # 1. ターゲット再生リスト「ニュース」の準備
+    # 1. ターゲット再生リストの準備
     try:
         playlist_id = get_or_create_target_playlist(youtube)
     except HttpError as e:
         if "quotaExceeded" in str(e):
-            print("🛑 API本日の上限(10,000 units)に達しました。明日16時以降に再開されます。")
+            print("🛑 API本日の上限(10,000 units)に達しました。太平洋時間0時（日本時間16〜17時）以降に再開されます。")
             return
         raise e
 
-    # 2. 非公開動画の掃除 ＆ 500件上限超過分の古い動画整理（と同時に既存登録動画リストを取得）
+    # 2. 非公開動画の掃除 ＆ 既存の500件超過分整理（事前大量削除はしない）
+    write_ops = 0
     try:
-        existing_items = cleanup_playlist_capacity(youtube, playlist_id)
+        existing_items, cleanup_ops = cleanup_playlist_capacity(youtube, playlist_id, max_write_ops=MAX_WRITE_OPS_PER_RUN)
+        write_ops += cleanup_ops
     except HttpError as e:
         if "quotaExceeded" in str(e):
-            print("🛑 本日の API 利用上限 (10,000 units) に達しました。本日16時以降に再開されます。")
+            print("🛑 本日の API 利用上限 (10,000 units) に達しました。太平洋時間0時（日本時間16〜17時）以降に再開されます。")
             print(f"🔗 共有用URL (限定公開): https://www.youtube.com/playlist?list={playlist_id}")
             return
         raise e
 
-    # 3. 既存の登録動画IDリストを取得（重複防止用）
+    print(f"📊 現在の再生リスト有効件数: {len(existing_items)} / {MAX_PLAYLIST_CAPACITY} 件（ここまでの書き込み回数: {write_ops}回）")
+
+    # 3. 既存の登録動画IDリストと動的な探索下限日時を決定
     existing_video_ids = {item["videoId"] for item in existing_items}
+    search_min_dt = determine_search_since_dt(existing_items)
 
     # 4. 「テレ東BIZ ダイジェスト」の新着動画を取得
     uploads_id = get_channel_uploads_id(youtube)
@@ -364,17 +450,16 @@ def main():
         print("❌ アップロード再生リストが取得できませんでした。")
         return
 
-    search_min_dt = datetime.datetime.fromisoformat(SEARCH_SINCE_DATE_STR.replace("Z", "+00:00"))
-    min_publish_dt = datetime.datetime.fromisoformat(MIN_PUBLISH_DATE_STR.replace("Z", "+00:00"))
     recent_items = []
     next_page_token = None
     page_count = 0
+    consecutive_old = 0
 
-    print(f"\n📡 チャンネル新着動画を探索中（探索範囲: {SEARCH_SINCE_DATE_STR[:10]} 以降）...")
+    print(f"\n📡 チャンネル新着動画を探索中（動的探索範囲: {search_min_dt.strftime('%Y-%m-%d %H:%M UTC')} 以降）...")
     while True:
         page_count += 1
         res = youtube.playlistItems().list(
-            part="snippet",
+            part="snippet,contentDetails",
             playlistId=uploads_id,
             maxResults=50,
             pageToken=next_page_token
@@ -386,12 +471,18 @@ def main():
 
         stop_paging = False
         for item in items:
-            published_at_str = item["snippet"].get("publishedAt", "")
-            if published_at_str:
-                pub_dt = datetime.datetime.fromisoformat(published_at_str.replace("Z", "+00:00"))
-                if pub_dt < search_min_dt:
+            published_at_str = (
+                item.get("contentDetails", {}).get("videoPublishedAt")
+                or item.get("snippet", {}).get("publishedAt", "")
+            )
+            pub_dt = parse_iso_datetime(published_at_str)
+            if pub_dt and pub_dt < search_min_dt:
+                consecutive_old += 1
+                if consecutive_old >= STOP_PAGING_CONSECUTIVE_OLD:
                     stop_paging = True
                     break
+                continue
+            consecutive_old = 0
             recent_items.append(item)
 
         print(f"  - ページ {page_count}: {len(items)} 件チェック（対象候補: {len(recent_items)} 件）")
@@ -406,127 +497,157 @@ def main():
     video_ids = [item["snippet"]["resourceId"]["videoId"] for item in recent_items]
     if not video_ids:
         print("対象の新着動画はありませんでした。")
-        return
-
-    # 動画の詳細情報（再生時間、公開日時）を50件ずつバッチ取得
-    details_map = {}
-    for i in range(0, len(video_ids), 50):
-        batch = video_ids[i:i+50]
-        vid_response = youtube.videos().list(
-            part="snippet,contentDetails",
-            id=",".join(batch)
-        ).execute()
-        for item in vid_response.get("items", []):
-            v_id = item["id"]
-            title = item["snippet"]["title"]
-            published_at_str = item["snippet"]["publishedAt"]
-            duration_iso = item.get("contentDetails", {}).get("duration", "PT0S")
-            duration_sec = parse_iso8601_duration(duration_iso)
-            duration_str = format_seconds(duration_sec)
-            details_map[v_id] = {
-                "title": title,
-                "published_at": published_at_str,
-                "duration_sec": duration_sec,
-                "duration_str": duration_str
-            }
-
-    matched_videos = []
-    print("\n--- 新着動画チェック判定 ---")
-    for v_id in video_ids:
-        info = details_map.get(v_id)
-        if not info:
-            continue
-
-        title = info["title"]
-        published_at_str = info["published_at"]
-        published_dt = datetime.datetime.fromisoformat(published_at_str.replace("Z", "+00:00"))
-        duration_sec = info["duration_sec"]
-        duration_str = info["duration_str"]
-
-        # 条件1: 探索対象日（10/21）以降の動画か
-        if published_dt < search_min_dt:
-            print(f"  ⏭️ スキップ (探索対象日以前: {published_at_str[:10]}): {title}")
-            continue
-
-        # 条件2: すでに「ニュース」再生リストに存在するか
-        if v_id in existing_video_ids:
-            print(f"  ⏭️ スキップ (追加済み): [{duration_str}] {title}")
-            continue
-
-        # 条件3: 長さが 2分 (120秒) 以下か (1秒〜120秒)
-        if duration_sec <= 0 or duration_sec > MAX_DURATION_SECONDS:
-            print(f"  ⏭️ スキップ (2分超過または配信予定: {duration_str}): {title}")
-            continue
-
-        # 条件4: 除外キーワード「天気」が含まれていないか
-        if any(kw in title for kw in EXCLUDE_KEYWORDS):
-            print(f"  ⏭️ スキップ (NGワード「天気」検出): {title}")
-            continue
-
-        matched_videos.append({
-            "id": v_id,
-            "title": title,
-            "duration_str": duration_str,
-            "published_at": published_at_str
-        })
-        print(f"  🎯 追加対象ヒット! [{duration_str}] ({published_at_str[:10]}) {title}")
-
-    # 古い順に追加して再生リストの時系列順序を維持
-    matched_videos.reverse()
-
-    if len(matched_videos) > MAX_PLAYLIST_CAPACITY:
-        matched_videos = matched_videos[-MAX_PLAYLIST_CAPACITY:]
-
-    if not matched_videos:
-        print("\n追加対象の新しいニュース動画はありませんでした。")
     else:
-        # 追加によって500件を超えないよう、追加予定件数分の枠を先に空ける
-        try:
-            cleanup_playlist_capacity(youtube, playlist_id, incoming_count=len(matched_videos))
-        except HttpError as e:
-            if "quotaExceeded" in str(e):
-                print("\n🛑 API本日の上限に達したため、容量調整および追加を中断します。")
-                matched_videos = []
-            else:
-                raise e
+        # 動画の詳細情報（再生時間、公開日時）を50件ずつバッチ取得
+        details_map = {}
+        for i in range(0, len(video_ids), 50):
+            batch = video_ids[i:i+50]
+            vid_response = youtube.videos().list(
+                part="snippet,contentDetails",
+                id=",".join(batch)
+            ).execute()
+            for item in vid_response.get("items", []):
+                v_id = item["id"]
+                title = item["snippet"]["title"]
+                published_at_str = item["snippet"]["publishedAt"]
+                duration_iso = item.get("contentDetails", {}).get("duration", "PT0S")
+                duration_sec = parse_iso8601_duration(duration_iso)
+                duration_str = format_seconds(duration_sec)
+                details_map[v_id] = {
+                    "title": title,
+                    "published_at": published_at_str,
+                    "duration_sec": duration_sec,
+                    "duration_str": duration_str
+                }
 
-    if matched_videos:
-        print(f"\n[実行中] {len(matched_videos)} 件の動画を再生リスト 『{TARGET_PLAYLIST_NAME}』 に追加します...")
-        added_count = 0
-        for v in matched_videos:
-            time.sleep(0.5)
-            try:
-                youtube.playlistItems().insert(
-                    part="snippet",
-                    body={
-                        "snippet": {
-                            "playlistId": playlist_id,
-                            "resourceId": {
-                                "kind": "youtube#video",
-                                "videoId": v["id"]
+        matched_videos = []
+        seen_ids = set()
+        print("\n--- 新着動画チェック判定 ---")
+        for v_id in video_ids:
+            if v_id in seen_ids:
+                continue
+            seen_ids.add(v_id)
+
+            info = details_map.get(v_id)
+            if not info:
+                continue
+
+            title = info["title"]
+            published_at_str = info["published_at"]
+            published_dt = parse_iso_datetime(published_at_str)
+            duration_sec = info["duration_sec"]
+            duration_str = info["duration_str"]
+
+            # 条件1: 動的探索下限日時以降の動画か
+            if not published_dt or published_dt < search_min_dt:
+                print(f"  ⏭️ スキップ (探索対象日以前: {published_at_str[:10]}): {title}")
+                continue
+
+            # 条件2: すでに再生リストに存在するか
+            if v_id in existing_video_ids:
+                print(f"  ⏭️ スキップ (追加済み): [{duration_str}] {title}")
+                continue
+
+            # 条件3: 長さが 2分 (120秒) 以下か (1秒〜120秒)
+            if duration_sec <= 0 or duration_sec > MAX_DURATION_SECONDS:
+                print(f"  ⏭️ スキップ (2分超過または配信予定: {duration_str}): {title}")
+                continue
+
+            # 条件4: 除外キーワード「天気」が含まれていないか
+            if any(kw in title for kw in EXCLUDE_KEYWORDS):
+                print(f"  ⏭️ スキップ (NGワード「天気」検出): {title}")
+                continue
+
+            matched_videos.append({
+                "id": v_id,
+                "title": title,
+                "duration_str": duration_str,
+                "published_at": published_at_str
+            })
+            print(f"  🎯 追加対象ヒット! [{duration_str}] ({published_at_str[:10]}) {title}")
+
+        # 公開日時昇順（古い順）にソートして再生リストの時系列順序を維持
+        matched_videos.sort(key=lambda x: x["published_at"])
+
+        if len(matched_videos) > MAX_PLAYLIST_CAPACITY:
+            matched_videos = matched_videos[-MAX_PLAYLIST_CAPACITY:]
+
+        if not matched_videos:
+            print("\n追加対象の新しいニュース動画はありませんでした。")
+        else:
+            print(f"\n[実行中] 最大 {len(matched_videos)} 件の動画を再生リスト 『{TARGET_PLAYLIST_NAME}』 に安全追加します（1対1ローテーション）...")
+            current_items = list(existing_items)
+            added_count = 0
+            rotated_delete_count = 0
+
+            for v in matched_videos:
+                need_delete = len(current_items) >= MAX_PLAYLIST_CAPACITY
+                required_ops = 2 if need_delete else 1
+                if write_ops + required_ops > MAX_WRITE_OPS_PER_RUN:
+                    remaining_pending = len(matched_videos) - added_count
+                    print(
+                        f"\n⏸️ 1回の実行あたりの安全な書き込み上限（{MAX_WRITE_OPS_PER_RUN}回 ≒ {MAX_WRITE_OPS_PER_RUN * 50} units）に達したため中断します。"
+                        f"残り約 {remaining_pending} 件は次回実行時に続きから自動追加されます。"
+                    )
+                    break
+
+                # 500件に達している場合のみ、最古の1件を削除して1枠空ける
+                if need_delete:
+                    oldest = current_items[0]
+                    try:
+                        youtube.playlistItems().delete(id=oldest["playlistItemId"]).execute()
+                        write_ops += 1
+                        current_items.pop(0)
+                        existing_video_ids.discard(oldest["videoId"])
+                        rotated_delete_count += 1
+                        print(f"  - 削除（500件上限ローテーション）: {oldest['title']}")
+                        time.sleep(0.3)
+                    except HttpError as e:
+                        if "quotaExceeded" in str(e):
+                            print("\n🛑 API本日の上限に達したため、ローテーションおよび追加を中断します。")
+                            break
+                        print(f"  ❌ 古い動画の削除失敗のためこの枠の追加をスキップ: {oldest['title']} ({e})")
+                        continue
+                    except Exception as e:
+                        print(f"  ❌ 古い動画の削除失敗のためこの枠の追加をスキップ: {oldest['title']} ({e})")
+                        continue
+
+                time.sleep(0.4)
+                try:
+                    inserted = youtube.playlistItems().insert(
+                        part="snippet",
+                        body={
+                            "snippet": {
+                                "playlistId": playlist_id,
+                                "resourceId": {
+                                    "kind": "youtube#video",
+                                    "videoId": v["id"]
+                                }
                             }
                         }
-                    }
-                ).execute()
-                print(f"  ✓ 追加完了 [{v['duration_str']}]: {v['title']}")
-                added_count += 1
-            except HttpError as e:
-                if "quotaExceeded" in str(e):
-                    print("\n🛑 API本日の上限に達したため、残りの追加を中断します。")
-                    break
-                else:
-                    print(f"  ❌ 追加失敗: {v['title']} ({e})")
+                    ).execute()
+                    write_ops += 1
+                    current_items.append({
+                        "playlistItemId": inserted.get("id", ""),
+                        "videoId": v["id"],
+                        "title": v["title"],
+                        "position": len(current_items),
+                        "videoPublishedAt": v["published_at"]
+                    })
+                    existing_video_ids.add(v["id"])
+                    print(f"  ✓ 追加完了 [{v['duration_str']}] ({v['published_at'][:10]}): {v['title']}")
+                    added_count += 1
+                except HttpError as e:
+                    if "quotaExceeded" in str(e):
+                        print("\n🛑 API本日の上限に達したため、残りの追加を中断します。")
+                        break
+                    else:
+                        print(f"  ❌ 追加失敗: {v['title']} ({e})")
 
-        print(f"\n✨ 完了: {added_count} 件の短尺ニュースを 『{TARGET_PLAYLIST_NAME}』 に追加しました！")
-
-        # 追加完了後にも最終チェックを行い、確実に500件以内に収める
-        try:
-            cleanup_playlist_capacity(youtube, playlist_id)
-        except HttpError as e:
-            if "quotaExceeded" in str(e):
-                print("⚠️ 追加後の最終容量チェック時にAPI上限に達しました（次回実行時に整理されます）。")
-            else:
-                print(f"⚠️ 追加後の最終容量チェックエラー: {e}")
+            print(
+                f"\n✨ 完了: {added_count} 件を追加 / {rotated_delete_count} 件をローテーション削除 "
+                f"（現在の再生リスト見込み件数: {len(current_items)} 件 / 総書き込み回数: {write_ops} 回）"
+            )
 
     print(f"🔗 共有用URL (限定公開): https://www.youtube.com/playlist?list={playlist_id}")
 
@@ -537,6 +658,35 @@ def main():
     # 6. GitHub Pages への自動プッシュ
     print("\n--- GitHub Pages への最新化同期 ---")
     sync_git_repo()
+
+
+def main():
+    # ログファイルが大きくなりすぎないよう 512KB 超でローテーション
+    try:
+        if os.path.exists(LOG_FILE) and os.path.getsize(LOG_FILE) > 512 * 1024:
+            with open(LOG_FILE, "r", encoding="utf-8", errors="ignore") as f:
+                tail = f.read()[-128 * 1024:]
+            with open(LOG_FILE, "w", encoding="utf-8") as f:
+                f.write(tail)
+    except Exception:
+        pass
+
+    orig_stdout = sys.stdout
+    orig_stderr = sys.stderr
+    log_fp = None
+    try:
+        log_fp = open(LOG_FILE, "a", encoding="utf-8")
+        sys.stdout = TeeStream(orig_stdout, log_fp)
+        sys.stderr = TeeStream(orig_stderr, log_fp)
+        run_sync()
+    finally:
+        sys.stdout = orig_stdout
+        sys.stderr = orig_stderr
+        if log_fp:
+            try:
+                log_fp.close()
+            except Exception:
+                pass
 
 def update_cached_news(youtube, playlist_id):
     """最新の再生リスト内容を取得して cached_news.json を更新します。"""
@@ -626,11 +776,20 @@ def update_cached_news(youtube, playlist_id):
         print(f"⚠️ キャッシュ更新エラー: {e}", flush=True)
         return False
 
+def find_git_cmd():
+    """GitHub Desktop 同梱の git または PATH 上の git を検出します。"""
+    candidates = sorted(
+        glob.glob(r"C:\Users\katad\AppData\Local\GitHubDesktop\app-*\resources\app\git\cmd\git.exe"),
+        reverse=True
+    )
+    for c in candidates:
+        if os.path.exists(c):
+            return c
+    return "git"
+
 def sync_git_repo():
     """GitHubリポジトリへの最新キャッシュのコミット＆プッシュを行います。"""
-    git_cmd = r"C:\Users\katad\AppData\Local\GitHubDesktop\app-3.6.7\resources\app\git\cmd\git.exe"
-    if not os.path.exists(git_cmd):
-        git_cmd = "git"
+    git_cmd = find_git_cmd()
     try:
         status = subprocess.run([git_cmd, "status", "--porcelain"], cwd=SCRIPT_DIR, capture_output=True, text=True, check=True)
         if "cached_news.json" in status.stdout:
