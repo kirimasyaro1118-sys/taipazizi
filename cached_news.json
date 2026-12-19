@@ -2,7 +2,7 @@
   "status": "success",
   "playlist_id": "PLFWKlyTx2vW4",
   "playlist_url": "https://www.youtube.com/playlist?list=PLFWKlyTx2vW4",
-  "total_count": 296,
+  "total_count": 357,
   "videos": [
     {
       "id": "uqd6_9wAf6A",
@@ -2030,15 +2030,6 @@
       "url": "https://www.youtube.com/watch?v=JzLY090BA5U"
     },
     {
-      "id": "EdGjRc0aqYk",
-      "title": "コカイン所持容疑で自称DJ逮捕",
-      "duration_sec": 30,
-      "duration_str": "0分30秒",
-      "published_at": "2026-12-12",
-      "thumbnail_url": "https://i.ytimg.com/vi/EdGjRc0aqYk/mqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=EdGjRc0aqYk"
-    },
-    {
       "id": "BUXtcxfpV4Y",
       "title": "45歳までに“根”を植える #47歳からのキャリア #佐藤優 #45歳 #老後 #まなびレシピ 学び",
       "duration_sec": 28,
@@ -2462,15 +2453,6 @@
       "url": "https://www.youtube.com/watch?v=_Ihn4R3wh1A"
     },
     {
-      "id": "iFFBoTH4ZTg",
-      "title": "闇サイトの個人情報 実体は セキュリティー企業が公開【WBS】",
-      "duration_sec": 46,
-      "duration_str": "0分46秒",
-      "published_at": "2026-12-15",
-      "thumbnail_url": "https://i.ytimg.com/vi/iFFBoTH4ZTg/mqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=iFFBoTH4ZTg"
-    },
-    {
       "id": "wltIRrcoPxM",
       "title": "先住民を指導 メトゥキチレさん死去 推定94歳【WBS】",
       "duration_sec": 22,
@@ -2667,9 +2649,576 @@
       "published_at": "2026-12-16",
       "thumbnail_url": "https://i.ytimg.com/vi/lfaY2vMmrsQ/mqdefault.jpg",
       "url": "https://www.youtube.com/watch?v=lfaY2vMmrsQ"
+    },
+    {
+      "id": "Iz6ZWDE5x5g",
+      "title": "成田空港の手荷物検査台を撤去　1992年に利用開始　混雑激化に対応",
+      "duration_sec": 32,
+      "duration_str": "0分32秒",
+      "published_at": "2026-12-16",
+      "thumbnail_url": "https://i.ytimg.com/vi/Iz6ZWDE5x5g/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=Iz6ZWDE5x5g"
+    },
+    {
+      "id": "cfMZkPYAFA0",
+      "title": "闇サイトの個人情報 実態は セキュリティー企業が公開【WBS】",
+      "duration_sec": 46,
+      "duration_str": "0分46秒",
+      "published_at": "2026-12-16",
+      "thumbnail_url": "https://i.ytimg.com/vi/cfMZkPYAFA0/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=cfMZkPYAFA0"
+    },
+    {
+      "id": "ysh2e1H8CFo",
+      "title": "47歳は地獄か天国か 人生後半戦のキャリア戦略 #豊島晋作 #佐々木明子 #キャリア #管理職 #47歳からのキャリア",
+      "duration_sec": 57,
+      "duration_str": "0分57秒",
+      "published_at": "2026-12-16",
+      "thumbnail_url": "https://i.ytimg.com/vi/ysh2e1H8CFo/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=ysh2e1H8CFo"
+    },
+    {
+      "id": "TyhDYLK0yps",
+      "title": "「戦争終結なら辞任」 ゼレンスキー大統領【WBS】",
+      "duration_sec": 52,
+      "duration_str": "0分52秒",
+      "published_at": "2026-12-16",
+      "thumbnail_url": "https://i.ytimg.com/vi/TyhDYLK0yps/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=TyhDYLK0yps"
+    },
+    {
+      "id": "RQAM8YmCdmA",
+      "title": "1億円以上減税で社名公表 租特適用で 与党合意【WBS】",
+      "duration_sec": 55,
+      "duration_str": "0分55秒",
+      "published_at": "2026-12-16",
+      "thumbnail_url": "https://i.ytimg.com/vi/RQAM8YmCdmA/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=RQAM8YmCdmA"
+    },
+    {
+      "id": "BHxIiXsHY5Q",
+      "title": "市販薬の店頭受け取り改革 表示の表現「分かりやすく」【WBS】",
+      "duration_sec": 36,
+      "duration_str": "0分36秒",
+      "published_at": "2026-12-16",
+      "thumbnail_url": "https://i.ytimg.com/vi/BHxIiXsHY5Q/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=BHxIiXsHY5Q"
+    },
+    {
+      "id": "x2Uj19CwtZY",
+      "title": "39年ぶりトップ交代 エーザイ 現CEOの長男に【WBS】",
+      "duration_sec": 31,
+      "duration_str": "0分31秒",
+      "published_at": "2026-12-16",
+      "thumbnail_url": "https://i.ytimg.com/vi/x2Uj19CwtZY/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=x2Uj19CwtZY"
+    },
+    {
+      "id": "s-1I4BvHCSU",
+      "title": "半期報告書「意見表明せず」 ニデック 不正会計問題で【WBS】",
+      "duration_sec": 31,
+      "duration_str": "0分31秒",
+      "published_at": "2026-12-16",
+      "thumbnail_url": "https://i.ytimg.com/vi/s-1I4BvHCSU/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=s-1I4BvHCSU"
+    },
+    {
+      "id": "t921_GseuzM",
+      "title": "米4州 主要AI企業を提訴 アンソロピックやオープンAIなど【モーサテ】",
+      "duration_sec": 41,
+      "duration_str": "0分41秒",
+      "published_at": "2026-12-16",
+      "thumbnail_url": "https://i.ytimg.com/vi/t921_GseuzM/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=t921_GseuzM"
+    },
+    {
+      "id": "MQkFWBk3maM",
+      "title": "アップル マイクロン 1.3兆円規模提携 メモリー半導体開発で【モーサテ】",
+      "duration_sec": 46,
+      "duration_str": "0分46秒",
+      "published_at": "2026-12-16",
+      "thumbnail_url": "https://i.ytimg.com/vi/MQkFWBk3maM/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=MQkFWBk3maM"
+    },
+    {
+      "id": "vp0MAwDqCZQ",
+      "title": "米小売売上高 横ばい 年末商戦が消費下支えか【モーサテ】",
+      "duration_sec": 31,
+      "duration_str": "0分31秒",
+      "published_at": "2026-12-16",
+      "thumbnail_url": "https://i.ytimg.com/vi/vp0MAwDqCZQ/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=vp0MAwDqCZQ"
+    },
+    {
+      "id": "GBzqDzc3KSE",
+      "title": "FRB副議長が講演 「インフレ抑制最優先」【モーサテ】",
+      "duration_sec": 35,
+      "duration_str": "0分35秒",
+      "published_at": "2026-12-16",
+      "thumbnail_url": "https://i.ytimg.com/vi/GBzqDzc3KSE/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=GBzqDzc3KSE"
+    },
+    {
+      "id": "Ol4R9z0dpSs",
+      "title": "欧州 有人宇宙船｢独自開発｣を決定 “アメリカ頼み”解消へ【モーサテ】",
+      "duration_sec": 45,
+      "duration_str": "0分45秒",
+      "published_at": "2026-12-16",
+      "thumbnail_url": "https://i.ytimg.com/vi/Ol4R9z0dpSs/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=Ol4R9z0dpSs"
+    },
+    {
+      "id": "s3RbSZu09Nw",
+      "title": "米4州 主要AI企業を提訴 #アンソロピック  #オープンAI  #AI企業  #提訴",
+      "duration_sec": 39,
+      "duration_str": "0分39秒",
+      "published_at": "2026-12-17",
+      "thumbnail_url": "https://i.ytimg.com/vi/s3RbSZu09Nw/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=s3RbSZu09Nw"
+    },
+    {
+      "id": "20SRrGXtiXQ",
+      "title": "陸自3尉死亡事件  会社役員や現役隊員計5人逮捕 傷害容疑",
+      "duration_sec": 93,
+      "duration_str": "1分33秒",
+      "published_at": "2026-12-17",
+      "thumbnail_url": "https://i.ytimg.com/vi/20SRrGXtiXQ/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=20SRrGXtiXQ"
+    },
+    {
+      "id": "d7-AJEbjsPE",
+      "title": "日銀 政策金利1.5％程度へ 今年3回目の利上げへ",
+      "duration_sec": 46,
+      "duration_str": "0分46秒",
+      "published_at": "2026-12-17",
+      "thumbnail_url": "https://i.ytimg.com/vi/d7-AJEbjsPE/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=d7-AJEbjsPE"
+    },
+    {
+      "id": "S4mkSu2G4UU",
+      "title": "EUインドが自由貿易協定　20億人市場が誕生",
+      "duration_sec": 31,
+      "duration_str": "0分31秒",
+      "published_at": "2026-12-17",
+      "thumbnail_url": "https://i.ytimg.com/vi/S4mkSu2G4UU/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=S4mkSu2G4UU"
+    },
+    {
+      "id": "Fa17ONLfwns",
+      "title": "トランプ氏「会談で台湾についてあまり議論せず」",
+      "duration_sec": 43,
+      "duration_str": "0分43秒",
+      "published_at": "2026-12-17",
+      "thumbnail_url": "https://i.ytimg.com/vi/Fa17ONLfwns/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=Fa17ONLfwns"
+    },
+    {
+      "id": "gtUgKIptN2o",
+      "title": "羽田事故で調査報告書案公表　運輸安全委員会来年1月に意見聴取会開催へ",
+      "duration_sec": 41,
+      "duration_str": "0分41秒",
+      "published_at": "2026-12-17",
+      "thumbnail_url": "https://i.ytimg.com/vi/gtUgKIptN2o/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=gtUgKIptN2o"
+    },
+    {
+      "id": "Mj-PVx-HmOs",
+      "title": "防災庁　国難級の災害想定の連携訓練実施",
+      "duration_sec": 32,
+      "duration_str": "0分32秒",
+      "published_at": "2026-12-17",
+      "thumbnail_url": "https://i.ytimg.com/vi/Mj-PVx-HmOs/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=Mj-PVx-HmOs"
+    },
+    {
+      "id": "IYEVqiGpULs",
+      "title": "日本と台湾が経済枠組み協定締結　経済やデジタル貿易などで連携",
+      "duration_sec": 63,
+      "duration_str": "1分03秒",
+      "published_at": "2026-12-17",
+      "thumbnail_url": "https://i.ytimg.com/vi/IYEVqiGpULs/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=IYEVqiGpULs"
+    },
+    {
+      "id": "uh-tZZm_f_k",
+      "title": "「私的訓練」で男性隊員死亡 陸自OBと現役隊員計5人逮捕 傷害容疑",
+      "duration_sec": 88,
+      "duration_str": "1分28秒",
+      "published_at": "2026-12-17",
+      "thumbnail_url": "https://i.ytimg.com/vi/uh-tZZm_f_k/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=uh-tZZm_f_k"
+    },
+    {
+      "id": "MtEHy23eERc",
+      "title": "小泉防衛大臣　報道までに警察捜査状況など含め3回報告を受ける",
+      "duration_sec": 53,
+      "duration_str": "0分53秒",
+      "published_at": "2026-12-17",
+      "thumbnail_url": "https://i.ytimg.com/vi/MtEHy23eERc/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=MtEHy23eERc"
+    },
+    {
+      "id": "PatBg2Tnwhw",
+      "title": "法人事業税52％を地方へ再配分",
+      "duration_sec": 46,
+      "duration_str": "0分46秒",
+      "published_at": "2026-12-17",
+      "thumbnail_url": "https://i.ytimg.com/vi/PatBg2Tnwhw/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=PatBg2Tnwhw"
+    },
+    {
+      "id": "jsIitWLEq7g",
+      "title": "タワマンからゴンドラが落下　作業員3人の死亡確認",
+      "duration_sec": 44,
+      "duration_str": "0分44秒",
+      "published_at": "2026-12-17",
+      "thumbnail_url": "https://i.ytimg.com/vi/jsIitWLEq7g/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=jsIitWLEq7g"
+    },
+    {
+      "id": "f0PORBt6kC4",
+      "title": "米上院が中国車禁止法案を可決　中国企業が出資のメーカーも対象",
+      "duration_sec": 55,
+      "duration_str": "0分55秒",
+      "published_at": "2026-12-17",
+      "thumbnail_url": "https://i.ytimg.com/vi/f0PORBt6kC4/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=f0PORBt6kC4"
+    },
+    {
+      "id": "zZ6bmNXvirY",
+      "title": "NTTドコモ 相次いだ通信障害 ソフトのバグや作業ミスと発表「信頼を取り戻していきたい」",
+      "duration_sec": 38,
+      "duration_str": "0分38秒",
+      "published_at": "2026-12-17",
+      "thumbnail_url": "https://i.ytimg.com/vi/zZ6bmNXvirY/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=zZ6bmNXvirY"
+    },
+    {
+      "id": "a0i4cCgtf2M",
+      "title": "日立・東芝が「台湾新幹線」新型車両の追加受注契約",
+      "duration_sec": 42,
+      "duration_str": "0分42秒",
+      "published_at": "2026-12-17",
+      "thumbnail_url": "https://i.ytimg.com/vi/a0i4cCgtf2M/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=a0i4cCgtf2M"
+    },
+    {
+      "id": "3fp8vKdnszU",
+      "title": "どん底から大逆転！イチローズモルト  #カンブリア宮殿 #イチローズモルト #ウイスキー #ベンチャーウイスキー",
+      "duration_sec": 69,
+      "duration_str": "1分09秒",
+      "published_at": "2026-12-17",
+      "thumbnail_url": "https://i.ytimg.com/vi/3fp8vKdnszU/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=3fp8vKdnszU"
+    },
+    {
+      "id": "A2QWek179jE",
+      "title": "カンブリア宮殿【世界を熱狂させる常識破りの戦略！】予告",
+      "duration_sec": 31,
+      "duration_str": "0分31秒",
+      "published_at": "2026-12-17",
+      "thumbnail_url": "https://i.ytimg.com/vi/A2QWek179jE/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=A2QWek179jE"
+    },
+    {
+      "id": "D5Tya5ylvm4",
+      "title": "税収 初の90兆円超へ 法人税収に伸び 2027年度も【WBS】",
+      "duration_sec": 30,
+      "duration_str": "0分30秒",
+      "published_at": "2026-12-17",
+      "thumbnail_url": "https://i.ytimg.com/vi/D5Tya5ylvm4/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=D5Tya5ylvm4"
+    },
+    {
+      "id": "Fx7LI1Theio",
+      "title": "日立･東芝 12編成を追加受注 台湾新幹線車両【WBS】",
+      "duration_sec": 27,
+      "duration_str": "0分27秒",
+      "published_at": "2026-12-17",
+      "thumbnail_url": "https://i.ytimg.com/vi/Fx7LI1Theio/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=Fx7LI1Theio"
+    },
+    {
+      "id": "NjsflZnXeWc",
+      "title": "三菱UFJが中小向け金融 デジタル活用 27年1月から【WBS】",
+      "duration_sec": 29,
+      "duration_str": "0分29秒",
+      "published_at": "2026-12-17",
+      "thumbnail_url": "https://i.ytimg.com/vi/NjsflZnXeWc/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=NjsflZnXeWc"
+    },
+    {
+      "id": "y339V71tZBY",
+      "title": "陸幕長「極めて重く受け止め」 陸自3尉死亡 直接報告せず【WBS】",
+      "duration_sec": 35,
+      "duration_str": "0分35秒",
+      "published_at": "2026-12-17",
+      "thumbnail_url": "https://i.ytimg.com/vi/y339V71tZBY/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=y339V71tZBY"
+    },
+    {
+      "id": "OuFNRUs7Mck",
+      "title": "ECB 0.25％利上げ決定 2会合ぶり【WBS】",
+      "duration_sec": 26,
+      "duration_str": "0分26秒",
+      "published_at": "2026-12-17",
+      "thumbnail_url": "https://i.ytimg.com/vi/OuFNRUs7Mck/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=OuFNRUs7Mck"
+    },
+    {
+      "id": "pmbEcsd-ANM",
+      "title": "ECB 2会合ぶり利上げ 今年3度目【モーサテ】",
+      "duration_sec": 45,
+      "duration_str": "0分45秒",
+      "published_at": "2026-12-18",
+      "thumbnail_url": "https://i.ytimg.com/vi/pmbEcsd-ANM/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=pmbEcsd-ANM"
+    },
+    {
+      "id": "Z0fBqZoojbQ",
+      "title": "AI投資で需要主導型インフレ懸念 シカゴ連銀総裁【モーサテ】",
+      "duration_sec": 32,
+      "duration_str": "0分32秒",
+      "published_at": "2026-12-18",
+      "thumbnail_url": "https://i.ytimg.com/vi/Z0fBqZoojbQ/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=Z0fBqZoojbQ"
+    },
+    {
+      "id": "A54l_rC_gdE",
+      "title": "パーク24 行政指導は「受け入れ困難」 個人情報の漏えいめぐり【モーサテ】",
+      "duration_sec": 30,
+      "duration_str": "0分30秒",
+      "published_at": "2026-12-18",
+      "thumbnail_url": "https://i.ytimg.com/vi/A54l_rC_gdE/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=A54l_rC_gdE"
+    },
+    {
+      "id": "K74_f8p4ryE",
+      "title": "米マイクロン 純利益9倍 AI向けメモリー需要で【モーサテ】",
+      "duration_sec": 34,
+      "duration_str": "0分34秒",
+      "published_at": "2026-12-18",
+      "thumbnail_url": "https://i.ytimg.com/vi/K74_f8p4ryE/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=K74_f8p4ryE"
+    },
+    {
+      "id": "NrQCsRpm6Kg",
+      "title": "欧州EV優遇策に新案 日本製“部品”も対象外【モーサテ】",
+      "duration_sec": 32,
+      "duration_str": "0分32秒",
+      "published_at": "2026-12-18",
+      "thumbnail_url": "https://i.ytimg.com/vi/NrQCsRpm6Kg/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=NrQCsRpm6Kg"
+    },
+    {
+      "id": "Fj60iyqL2GU",
+      "title": "パーク24 行政指導は「受け入れ困難」 #パーク24 #カーシェアリング #タイムズカー #個人情報 #情報漏洩 #行政指導",
+      "duration_sec": 29,
+      "duration_str": "0分29秒",
+      "published_at": "2026-12-18",
+      "thumbnail_url": "https://i.ytimg.com/vi/Fj60iyqL2GU/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=Fj60iyqL2GU"
+    },
+    {
+      "id": "78XSppoK9Nk",
+      "title": "日銀　金融政策決定会合2日目　利上げ1.5％へ　37年ぶりの年3回利上げ",
+      "duration_sec": 53,
+      "duration_str": "0分53秒",
+      "published_at": "2026-12-18",
+      "thumbnail_url": "https://i.ytimg.com/vi/78XSppoK9Nk/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=78XSppoK9Nk"
+    },
+    {
+      "id": "TNICE4HSCZA",
+      "title": "計3回の報告は全てメール 「私的訓練」事件で小泉大臣「事件推察に足る情報なし」",
+      "duration_sec": 65,
+      "duration_str": "1分05秒",
+      "published_at": "2026-12-18",
+      "thumbnail_url": "https://i.ytimg.com/vi/TNICE4HSCZA/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=TNICE4HSCZA"
+    },
+    {
+      "id": "b_AJ76M0xRA",
+      "title": "「私的訓練」容疑者を送検 逮捕の現役隊員は死亡3尉より下級",
+      "duration_sec": 35,
+      "duration_str": "0分35秒",
+      "published_at": "2026-12-18",
+      "thumbnail_url": "https://i.ytimg.com/vi/b_AJ76M0xRA/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=b_AJ76M0xRA"
+    },
+    {
+      "id": "hQ_Uw9R24pU",
+      "title": "米議会でエプスタイン文書の開示法が成立　大統領拒否権覆される",
+      "duration_sec": 53,
+      "duration_str": "0分53秒",
+      "published_at": "2026-12-18",
+      "thumbnail_url": "https://i.ytimg.com/vi/hQ_Uw9R24pU/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=hQ_Uw9R24pU"
+    },
+    {
+      "id": "DJpeQDLgK44",
+      "title": "ロシア　2027年極東で大規模演習を実施へ　北方領土で実施の可能性も",
+      "duration_sec": 42,
+      "duration_str": "0分42秒",
+      "published_at": "2026-12-18",
+      "thumbnail_url": "https://i.ytimg.com/vi/DJpeQDLgK44/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=DJpeQDLgK44"
+    },
+    {
+      "id": "LPCWxqHEXeI",
+      "title": "11月の全国消費者物価指数　2.6％上昇　物価上昇率2％超は3カ月連続",
+      "duration_sec": 31,
+      "duration_str": "0分31秒",
+      "published_at": "2026-12-18",
+      "thumbnail_url": "https://i.ytimg.com/vi/LPCWxqHEXeI/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=LPCWxqHEXeI"
+    },
+    {
+      "id": "O2ASIfWRCe8",
+      "title": "ネットフリックス サッカー男子W杯の米国での放映権獲得",
+      "duration_sec": 52,
+      "duration_str": "0分52秒",
+      "published_at": "2026-12-18",
+      "thumbnail_url": "https://i.ytimg.com/vi/O2ASIfWRCe8/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=O2ASIfWRCe8"
+    },
+    {
+      "id": "HkzWEmmv1Og",
+      "title": "日銀 政策金利1.5％に引き上げ 年3回の利上げは37年ぶり",
+      "duration_sec": 70,
+      "duration_str": "1分10秒",
+      "published_at": "2026-12-18",
+      "thumbnail_url": "https://i.ytimg.com/vi/HkzWEmmv1Og/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=HkzWEmmv1Og"
+    },
+    {
+      "id": "yFUzOYk8ato",
+      "title": "小泉防衛大臣  軍事訓練模した活動への参加見合わせ指示",
+      "duration_sec": 71,
+      "duration_str": "1分11秒",
+      "published_at": "2026-12-18",
+      "thumbnail_url": "https://i.ytimg.com/vi/yFUzOYk8ato/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=yFUzOYk8ato"
+    },
+    {
+      "id": "745Ed6cZrPI",
+      "title": "安保3文書を閣議決定 無人機5万機導入など 「持ち込ませず」例外明記は見送り",
+      "duration_sec": 48,
+      "duration_str": "0分48秒",
+      "published_at": "2026-12-18",
+      "thumbnail_url": "https://i.ytimg.com/vi/745Ed6cZrPI/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=745Ed6cZrPI"
+    },
+    {
+      "id": "1d_rx4QsoK0",
+      "title": "与党が税制改正大綱を決定　EVは重量に応じた課税",
+      "duration_sec": 66,
+      "duration_str": "1分06秒",
+      "published_at": "2026-12-18",
+      "thumbnail_url": "https://i.ytimg.com/vi/1d_rx4QsoK0/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=1d_rx4QsoK0"
+    },
+    {
+      "id": "zLxfdALs1i8",
+      "title": "小沢グループ 羽田参院議員が新党「自由党」結成発表　小沢氏も党運営に関与か",
+      "duration_sec": 34,
+      "duration_str": "0分34秒",
+      "published_at": "2026-12-18",
+      "thumbnail_url": "https://i.ytimg.com/vi/zLxfdALs1i8/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=zLxfdALs1i8"
+    },
+    {
+      "id": "iuln087VcHY",
+      "title": "日経 12社に広告料1.8億円過大請求 役員ら報酬カット",
+      "duration_sec": 41,
+      "duration_str": "0分41秒",
+      "published_at": "2026-12-18",
+      "thumbnail_url": "https://i.ytimg.com/vi/iuln087VcHY/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=iuln087VcHY"
+    },
+    {
+      "id": "Npe55uo9DZA",
+      "title": "アルペン ランニングやトレッキングなどに特化した体験型旗艦店をオープン",
+      "duration_sec": 40,
+      "duration_str": "0分40秒",
+      "published_at": "2026-12-18",
+      "thumbnail_url": "https://i.ytimg.com/vi/Npe55uo9DZA/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=Npe55uo9DZA"
+    },
+    {
+      "id": "xJCuwgGqiZw",
+      "title": "4000万円相当の金(きん)を持ち逃げか　喫茶店で金の取引中の窃盗事件　男2人の行方追う",
+      "duration_sec": 53,
+      "duration_str": "0分53秒",
+      "published_at": "2026-12-18",
+      "thumbnail_url": "https://i.ytimg.com/vi/xJCuwgGqiZw/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=xJCuwgGqiZw"
+    },
+    {
+      "id": "fx7OYXkedi4",
+      "title": "人生で最も不幸と感じる年齢 47歳 #豊島晋作 #佐々木明子 #キャリア #47歳からのキャリア #40代 #50代",
+      "duration_sec": 59,
+      "duration_str": "0分59秒",
+      "published_at": "2026-12-18",
+      "thumbnail_url": "https://i.ytimg.com/vi/fx7OYXkedi4/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=fx7OYXkedi4"
+    },
+    {
+      "id": "fslGHGOQyZo",
+      "title": "ガイアの夜明け【“ドンキ”の野望！～激安スーパーの真実～】予告",
+      "duration_sec": 31,
+      "duration_str": "0分31秒",
+      "published_at": "2026-12-18",
+      "thumbnail_url": "https://i.ytimg.com/vi/fslGHGOQyZo/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=fslGHGOQyZo"
+    },
+    {
+      "id": "uIHXEwNdc0M",
+      "title": "トランプ氏「不安ない」 エプスタイン文書 開示成立【WBS】",
+      "duration_sec": 30,
+      "duration_str": "0分30秒",
+      "published_at": "2026-12-18",
+      "thumbnail_url": "https://i.ytimg.com/vi/uIHXEwNdc0M/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=uIHXEwNdc0M"
+    },
+    {
+      "id": "EEDffPVqWkI",
+      "title": "東京都の4倍弱 ウクライナ制圧 25％拡大【WBS】",
+      "duration_sec": 21,
+      "duration_str": "0分21秒",
+      "published_at": "2026-12-18",
+      "thumbnail_url": "https://i.ytimg.com/vi/EEDffPVqWkI/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=EEDffPVqWkI"
+    },
+    {
+      "id": "XVJZaU5dRwg",
+      "title": "2027年度予算を審議中 コソボ元首相 抗議の平手打ち【WBS】",
+      "duration_sec": 27,
+      "duration_str": "0分27秒",
+      "published_at": "2026-12-18",
+      "thumbnail_url": "https://i.ytimg.com/vi/XVJZaU5dRwg/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=XVJZaU5dRwg"
+    },
+    {
+      "id": "qOcH9pBFZpQ",
+      "title": "“1人ユニコーン”目指すラボ AI活用の起業を支援【WBS】",
+      "duration_sec": 51,
+      "duration_str": "0分51秒",
+      "published_at": "2026-12-18",
+      "thumbnail_url": "https://i.ytimg.com/vi/qOcH9pBFZpQ/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=qOcH9pBFZpQ"
+    },
+    {
+      "id": "CyTx_C369Uk",
+      "title": "ガソリン補助金 縮小中止 「175円で据え置く」【WBS】",
+      "duration_sec": 31,
+      "duration_str": "0分31秒",
+      "published_at": "2026-12-18",
+      "thumbnail_url": "https://i.ytimg.com/vi/CyTx_C369Uk/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=CyTx_C369Uk"
     }
   ],
   "visit_count": 0,
   "is_cached": false,
-  "last_updated": "2026-12-16 18:00:46"
+  "last_updated": "2026-12-19 18:01:37"
 }
