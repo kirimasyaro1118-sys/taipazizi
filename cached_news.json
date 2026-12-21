@@ -2,7 +2,7 @@
   "status": "success",
   "playlist_id": "PLFWKlyTx2vW4",
   "playlist_url": "https://www.youtube.com/playlist?list=PLFWKlyTx2vW4",
-  "total_count": 364,
+  "total_count": 377,
   "videos": [
     {
       "id": "uqd6_9wAf6A",
@@ -3279,9 +3279,126 @@
       "published_at": "2026-12-19",
       "thumbnail_url": "https://i.ytimg.com/vi/GbAMstlgGgc/mqdefault.jpg",
       "url": "https://www.youtube.com/watch?v=GbAMstlgGgc"
+    },
+    {
+      "id": "-VbjBn7QlaA",
+      "title": "関東で大雪の恐れ　交通機関にも影響",
+      "duration_sec": 79,
+      "duration_str": "1分19秒",
+      "published_at": "2026-12-20",
+      "thumbnail_url": "https://i.ytimg.com/vi/-VbjBn7QlaA/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=-VbjBn7QlaA"
+    },
+    {
+      "id": "RTp5IfxQ-i4",
+      "title": "米国務省　安保3文書改定は「前向きな一歩」",
+      "duration_sec": 50,
+      "duration_str": "0分50秒",
+      "published_at": "2026-12-20",
+      "thumbnail_url": "https://i.ytimg.com/vi/RTp5IfxQ-i4/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=RTp5IfxQ-i4"
+    },
+    {
+      "id": "Y_lPRok20S8",
+      "title": "関西財界の訪中団が北京に到着",
+      "duration_sec": 40,
+      "duration_str": "0分40秒",
+      "published_at": "2026-12-20",
+      "thumbnail_url": "https://i.ytimg.com/vi/Y_lPRok20S8/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=Y_lPRok20S8"
+    },
+    {
+      "id": "eVcTN6WFEf8",
+      "title": "マネックス証券　こどもNISAを前にイベント開催",
+      "duration_sec": 36,
+      "duration_str": "0分36秒",
+      "published_at": "2026-12-20",
+      "thumbnail_url": "https://i.ytimg.com/vi/eVcTN6WFEf8/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=eVcTN6WFEf8"
+    },
+    {
+      "id": "CZqb3kUncIs",
+      "title": "セルビア工場爆発にロシア関与　ニューヨーク・タイムズ報道",
+      "duration_sec": 33,
+      "duration_str": "0分33秒",
+      "published_at": "2026-12-20",
+      "thumbnail_url": "https://i.ytimg.com/vi/CZqb3kUncIs/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=CZqb3kUncIs"
+    },
+    {
+      "id": "e5dBdN3UhDU",
+      "title": "信用取引と需給 kenmoさんの苦い経験 #投資 #株 #信用取引 #マネーのまなび #BSテレ東 #テレ東BIZ",
+      "duration_sec": 71,
+      "duration_str": "1分11秒",
+      "published_at": "2026-12-20",
+      "thumbnail_url": "https://i.ytimg.com/vi/e5dBdN3UhDU/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=e5dBdN3UhDU"
+    },
+    {
+      "id": "yKm50ljwYDQ",
+      "title": "テレ東・日経 12月世論調査 高市内閣支持率 2ポイント減の58％【モーサテ】",
+      "duration_sec": 112,
+      "duration_str": "1分52秒",
+      "published_at": "2026-12-20",
+      "thumbnail_url": "https://i.ytimg.com/vi/yKm50ljwYDQ/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=yKm50ljwYDQ"
+    },
+    {
+      "id": "2RAq5T1PCno",
+      "title": "テレ東・日経12月の世論調査　食料品・消費税減税効果「あるとは思わない」が64％　内閣支持率2ポイント減の58％",
+      "duration_sec": 99,
+      "duration_str": "1分39秒",
+      "published_at": "2026-12-21",
+      "thumbnail_url": "https://i.ytimg.com/vi/2RAq5T1PCno/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=2RAq5T1PCno"
+    },
+    {
+      "id": "jDAj-rlliaY",
+      "title": "衆院議員の定数削減法案で与野党攻防 野党 自衛隊員死亡事件で総理出席の集中審議求める",
+      "duration_sec": 62,
+      "duration_str": "1分02秒",
+      "published_at": "2026-12-21",
+      "thumbnail_url": "https://i.ytimg.com/vi/jDAj-rlliaY/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=jDAj-rlliaY"
+    },
+    {
+      "id": "6IzXWsxrHMQ",
+      "title": "米上院　先端半導体の規制関連3法案を可決　日本など同盟国にも規制厳格化を要請",
+      "duration_sec": 48,
+      "duration_str": "0分48秒",
+      "published_at": "2026-12-21",
+      "thumbnail_url": "https://i.ytimg.com/vi/6IzXWsxrHMQ/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=6IzXWsxrHMQ"
+    },
+    {
+      "id": "jlLBsKj-pCo",
+      "title": "ウクライナ軍 クリミア橋を攻撃 ロシア軍の重要な物資輸送路",
+      "duration_sec": 43,
+      "duration_str": "0分43秒",
+      "published_at": "2026-12-21",
+      "thumbnail_url": "https://i.ytimg.com/vi/jlLBsKj-pCo/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=jlLBsKj-pCo"
+    },
+    {
+      "id": "zATr817XOXY",
+      "title": "11月の中古マンション 首都圏2年7カ月ぶり下落 7782万円　東京の価格高騰で売れ残り増",
+      "duration_sec": 40,
+      "duration_str": "0分40秒",
+      "published_at": "2026-12-21",
+      "thumbnail_url": "https://i.ytimg.com/vi/zATr817XOXY/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=zATr817XOXY"
+    },
+    {
+      "id": "HsCHWcbg8xs",
+      "title": "アメリカ議会上院 議員と職員の性的関係禁止 不祥事受け規則改正",
+      "duration_sec": 45,
+      "duration_str": "0分45秒",
+      "published_at": "2026-12-21",
+      "thumbnail_url": "https://i.ytimg.com/vi/HsCHWcbg8xs/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=HsCHWcbg8xs"
     }
   ],
   "visit_count": 0,
   "is_cached": false,
-  "last_updated": "2026-12-20 18:00:23"
+  "last_updated": "2026-12-21 18:00:34"
 }
